@@ -1,0 +1,15 @@
+{
+  "01_probability": "Probability computation\nP(2 heads)=0.375, union=0.750, P(A|B)=0.500, posterior=0.326",
+  "02_discrete": "Discrete distributions\nMean/variance: 4.20/2.73; 3.50/3.50; 3.33/7.78",
+  "03_continuous": "Continuous distributions\nMean of sample means=2.994, SE=0.547",
+  "04_curve_fitting": "Least squares fitting\ndegree 1: R2=0.935, degree 2: R2=0.990, degree 3: R2=0.991",
+  "05_correlation": "Correlation and regression\nPearson=0.947, Spearman=0.942, slope=1.550",
+  "06_sampling": "Sampling distributions\nZ=0.257, p=0.797, CI=[48.3  52.22]",
+  "07_tests": "Student t and chi-square tests\nWelch t=-2.417, p=0.030; chi2=1.253, p=0.263",
+  "08_time_series": "Time series analysis\nFirst-difference ADF p=0.0000, forecast mean=122.25",
+  "09_student_performance": "Student performance\nr=0.818, group t p=0.0000",
+  "10_topic_bayes": "Naive Bayes topic classification\nPredicted topic=Finance",
+  "11_market_series": "Simulated market series\nHoldout RMSE=2.157, log-return ADF p=0.0000",
+  "12_quality_control": "Quality control\nDefects=5/120, expected rate=0.0455, tail p=0.6416",
+  "13_epidemic_data": "Epidemic data simulation\nPeak day=17, mean=15.00, central mass=0.102"
+}
