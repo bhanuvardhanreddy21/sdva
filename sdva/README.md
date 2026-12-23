@@ -11,6 +11,9 @@ python -m pip install -r requirements.txt
 python run_all.py
 ```
 
+The [notebooks](notebooks/) also contain runnable cells and saved plots.
+To open them locally, install Jupyter and run `jupyter notebook`.
+
 Each numbered script can also be run individually. Plots and the combined
 results are saved in `outputs/`. The topic-classification example uses a
 small illustrative training set. Market and epidemic data are simulated.
