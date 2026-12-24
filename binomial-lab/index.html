@@ -2,102 +2,107 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Discrete Probability Distributions | AIML Lab</title>
-  <style>
-    :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#202b40;background:#f6f8fc;--blue:#3d5cdb;--muted:#758197;--line:#e5eaf2}*{box-sizing:border-box}body{margin:0}header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100% - 1080px)/2));background:white;border-bottom:1px solid var(--line)}.brand{font-weight:700;font-size:14px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:2px}.mark{display:inline-grid;place-items:center;background:#edf1ff;color:var(--blue);border-radius:10px;width:36px;height:36px;margin-right:10px;font:700 22px Georgia}nav{display:flex;gap:5px}nav button,.open{padding:9px 13px;border:0;border-radius:7px;background:transparent;color:#526078;font-weight:600;cursor:pointer}nav button.active,nav button:hover{background:#edf1ff;color:var(--blue)}main{max-width:1080px;margin:auto;padding:56px 24px 64px}.page[hidden]{display:none}.home{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center;min-height:570px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.25px;color:var(--blue)}h1{font-size:42px;line-height:1.15;letter-spacing:-1.3px;margin:13px 0}h2{font-size:18px;margin:4px 0 16px}h3{font-size:13px;margin:0 0 5px}.lead{font-size:14px;line-height:1.7;color:var(--muted);max-width:440px}.open{background:var(--blue);color:white;margin-top:9px}.cards{display:grid;gap:10px}.card,.panel,.stat{background:white;border:1px solid var(--line);border-radius:10px}.card{padding:16px;display:flex;align-items:center;gap:14px}.num{font-size:11px;color:#97a2b3}.card p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}.soon{margin-left:auto;white-space:nowrap;background:#f0f2f6;color:#7b8799;padding:6px 8px;border-radius:5px;font-size:10px}.pagehead{margin-bottom:25px}.pagehead h1{font-size:34px}.pagehead p{font-size:13px;color:var(--muted);margin:0}.layout{display:grid;grid-template-columns:275px 1fr;gap:16px}.panel{padding:20px}.panel label{display:flex;justify-content:space-between;margin:22px 0 10px;font-size:12px;font-weight:600}.symbol{font:italic 15px Georgia;color:var(--muted)}.range{display:flex;align-items:center;gap:12px}.range input{width:100%;accent-color:var(--blue)}output{min-width:35px;text-align:right;font-weight:650;font-size:12px}.formula{padding:12px;background:#f6f7fb;border-radius:7px;margin-top:25px;color:var(--muted);font-size:10px}.formula strong{display:block;margin-top:7px;color:#26334a;font:600 13px Georgia}.results{display:grid;gap:12px}.chartbox{min-width:0}.charthead{display:flex;justify-content:space-between;align-items:center}.legend{font-size:10px;color:var(--muted)}.legend i{display:inline-block;width:9px;height:9px;background:#9eafff;border-radius:2px;margin-right:5px}canvas{display:block;width:100%;height:230px}small.hint{display:block;text-align:center;color:#8a95a6;font-size:10px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat{padding:13px;min-height:82px}.stat span,.stat small{display:block;font-size:9px;color:var(--muted)}.stat b{display:block;font-size:19px;margin:6px 0 3px}.stat:first-child b{color:var(--blue)}.idea{margin-top:16px;display:grid;grid-template-columns:.8fr 1.2fr;gap:22px}.idea p{color:#67748a;font-size:11px;line-height:1.7;margin:0}.placeholder{padding-top:100px;min-height:500px}.placeholder p{color:var(--muted)}footer{border-top:1px solid var(--line);background:white;color:#8792a3;padding:15px max(24px,calc((100% - 1080px)/2));font-size:10px;display:flex;justify-content:space-between}button:focus-visible,input:focus-visible{outline:3px solid #98aaff;outline-offset:2px}@media(max-width:720px){header{height:auto;padding:13px 16px;flex-wrap:wrap;gap:8px}.brand{font-size:12px}nav{width:100%;overflow:auto}nav button{padding:8px 10px}main{padding:34px 17px}.home{grid-template-columns:1fr;gap:20px;min-height:0}.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.idea{grid-template-columns:1fr;gap:10px}h1{font-size:36px}footer{padding:14px 16px}}
-    [hidden]{display:none!important}.number-input{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:7px;font:inherit;color:var(--ink,#202b40);background:white}.number-input[aria-invalid="true"]{border-color:#b42318}.field-error{font-size:11px;color:#b42318;margin:5px 0 0}.selected-values{margin-top:16px;padding:11px;background:#edf1ff;border-radius:7px;color:#2847c5;font-size:12px;line-height:1.5}
-  </style>
+  <link rel="stylesheet" href="lab.css">
 </head>
 <body>
-  <header>
-    <div class="brand"><span class="mark">π</span>Discrete Probability Distributions<small style="margin-left:47px">AIML Laboratory</small></div>
+  <header class="site-header">
+    <a class="brand" href="#home"><span class="mark" aria-hidden="true">π</span><span>Discrete Probability Distributions<small>AIML Laboratory</small></span></a>
     <nav aria-label="Main navigation">
-      <button class="active" data-page="home">Home</button><button data-page="binomial">Binomial</button><button data-page="poisson">Poisson</button><button data-page="geometric">Geometric</button>
+      <button type="button" data-page="home">Home</button>
+      <button type="button" data-page="binomial">Binomial</button>
+      <button type="button" data-page="poisson">Poisson</button>
+      <button type="button" data-page="geometric">Geometric</button>
     </nav>
   </header>
   <main>
     <section class="page home" id="home">
-      <div><span class="eyebrow">PROBABILITY AND STATISTICS</span><h1>Discrete Probability<br>Distributions</h1><p class="lead">Explore the building blocks of probability through clear explanations and hands-on examples.</p><button class="open" data-page="binomial">Explore Binomial →</button></div>
-      <div class="cards"><h2>Distributions</h2>
-        <article class="card"><span class="num">01</span><div><h3>Binomial Distribution</h3><p>Count successes in a fixed number of independent trials.</p></div><button class="open" data-page="binomial">Open →</button></article>
-        <article class="card"><span class="num">02</span><div><h3>Poisson Distribution</h3><p>Model event counts over a fixed interval.</p></div><span class="soon">Coming soon</span></article>
-        <article class="card"><span class="num">03</span><div><h3>Geometric Distribution</h3><p>Model trials until the first success.</p></div><span class="soon">Coming soon</span></article>
+      <div>
+        <span class="eyebrow">Probability and statistics</span>
+        <h1>Discrete Probability<br>Distributions</h1>
+        <p class="lead">Explore probability distributions through explanations, calculations, and interactive graphs.</p>
+        <button class="primary" type="button" data-page="binomial">Explore Binomial →</button>
+      </div>
+      <div class="topic-list">
+        <h2>Distributions</h2>
+        <article class="topic"><span class="number">01</span><div><h3>Binomial Distribution</h3><p>Count successes in a fixed number of independent trials.</p></div><button type="button" data-page="binomial">Open →</button></article>
+        <article class="topic"><span class="number">02</span><div><h3>Poisson Distribution</h3><p>Model event counts over a fixed interval.</p></div><span class="badge">Coming soon</span></article>
+        <article class="topic"><span class="number">03</span><div><h3>Geometric Distribution</h3><p>Model trials until the first success.</p></div><span class="badge">Coming soon</span></article>
       </div>
     </section>
     <section class="page" id="binomial" hidden>
-      <div class="pagehead"><span class="eyebrow">DISTRIBUTION 01</span><h1>Binomial Distribution</h1><p>Explore the number of successes in a fixed number of independent trials.</p></div>
-      <div class="layout">
-        <section class="panel"><span class="eyebrow">TRY IT YOURSELF</span><h2>Parameters</h2>
-          <label for="n">Number of trials <span class="symbol">n</span></label>
-          <input class="number-input" id="n" type="number" min="1" step="1" value="20" required aria-describedby="n-error">
-          <p class="field-error" id="n-error" hidden>Enter a positive whole number.</p>
-          <label for="p">Success probability <span class="symbol">p</span></label>
-          <input class="number-input" id="p" type="number" min="0" max="1" step="any" value="0.35" required aria-describedby="p-error">
-          <p class="field-error" id="p-error" hidden>Enter a probability between 0 and 1.</p>
-          <div class="selected-values" id="selected-values" aria-live="polite">Selected values: n = 20, p = 0.35</div>
-          <div id="success-control"><label for="k">Successes <span class="symbol">k</span></label><div class="range"><input id="k" type="range" min="0" max="20" value="7"><output id="kv">7</output></div></div>
-          <div class="formula">Probability mass function<strong>P(X = k) = C(n, k) p<sup>k</sup> (1 − p)<sup>n−k</sup></strong></div>
-        </section>
-        <div class="results">
-          <section class="panel chartbox"><div class="charthead"><div><span class="eyebrow">PROBABILITY MASS FUNCTION</span><h2>Distribution shape</h2></div><span class="legend"><i></i>P(X = k)</span></div><canvas id="plot" role="img" aria-label="Binomial probability mass function chart"></canvas><small class="hint" id="chart-hint">Select a bar or change k to inspect its probability.</small></section>
-          <div class="stats" aria-live="polite">
-            <article class="stat"><span>Selected probability</span><b id="pmf">—</b><small id="pmflabel">P(X = 7)</small></article>
-            <article class="stat"><span>Cumulative probability</span><b id="cdf">—</b><small id="cdflabel">P(X ≤ 7)</small></article>
-            <article class="stat"><span>Mean</span><b id="mean">—</b><small>μ = np</small></article>
-            <article class="stat"><span>Variance</span><b id="var">—</b><small>σ² = np(1 − p)</small></article>
+      <div class="page-heading">
+        <span class="eyebrow">Distribution 01</span>
+        <h1>Binomial Distribution</h1>
+        <p>Explore the probabilities and statistics of successes in independent trials.</p>
+      </div>
+      <div class="parameter-panel panel">
+        <div><span class="eyebrow">Model parameters</span><h2>Choose n and p</h2></div>
+        <div class="parameter-fields">
+          <div class="field">
+            <label for="n">Number of trials <i>n</i></label>
+            <input id="n" type="number" min="1" step="1" value="20" required aria-describedby="n-error">
+            <small class="error" id="n-error" hidden>Enter a positive whole number.</small>
+          </div>
+          <div class="field">
+            <label for="p">Probability of success <i>p</i></label>
+            <input id="p" type="number" min="0" max="1" step="any" value="0.35" required aria-describedby="p-error">
+            <small class="error" id="p-error" hidden>Enter a number between 0 and 1.</small>
           </div>
         </div>
+        <p class="selected" id="selected-values" aria-live="polite">Selected values  n = 20, p = 0.35</p>
       </div>
-      <section class="panel idea"><div><span class="eyebrow">THE IDEA</span><h2>When is a binomial model useful?</h2></div><p>Use it when there is a fixed number of trials, each trial has two outcomes, the chance of success stays the same, and trials are independent. Examples include counting correct answers on a quiz or defective items in a sample.</p></section>
+      <section class="section" aria-labelledby="stats-title">
+        <span class="eyebrow">Summary</span><h2 id="stats-title">Binomial statistics</h2>
+        <div class="stats" aria-live="polite">
+          <article class="stat"><span>Mean</span><strong id="mean">7</strong><small>μ = np</small></article>
+          <article class="stat"><span>Variance</span><strong id="variance">4.55</strong><small>σ² = np(1 − p)</small></article>
+          <article class="stat"><span>Standard deviation</span><strong id="sd">—</strong><small>σ = √variance</small></article>
+          <article class="stat"><span>Second moment</span><strong id="moment">—</strong><small>E[X²] = σ² + μ²</small></article>
+          <article class="stat"><span>Skewness</span><strong id="skew">—</strong><small>(1 − 2p) / σ</small></article>
+        </div>
+        <p class="note" id="skew-note" hidden>Skewness is undefined when the variance is zero.</p>
+      </section>
+      <div class="calculators section">
+        <section class="panel calculator" aria-labelledby="pmf-title">
+          <span class="eyebrow">Probability mass function</span><h2 id="pmf-title">PMF calculator</h2>
+          <label for="pmf-k">Number of successes <i>k</i></label>
+          <input id="pmf-k" type="number" min="0" step="1" value="7" aria-describedby="pmf-error">
+          <small class="error" id="pmf-error" hidden></small>
+          <p class="formula">P(X = k) = C(n, k) p<sup>k</sup> (1 − p)<sup>n−k</sup></p>
+          <div class="answer" aria-live="polite"><span id="pmf-label">P(X = 7)</span><strong id="pmf">—</strong></div>
+          <p class="note" id="pmf-explain">This is the probability of getting exactly 7 successes.</p>
+        </section>
+        <section class="panel calculator" aria-labelledby="cdf-title">
+          <span class="eyebrow">Cumulative distribution</span><h2 id="cdf-title">CDF calculator</h2>
+          <label for="cdf-k">Number of successes <i>k</i></label>
+          <input id="cdf-k" type="number" min="0" step="1" value="7" aria-describedby="cdf-error">
+          <small class="error" id="cdf-error" hidden></small>
+          <div class="answer" aria-live="polite">
+            <span id="cdf-label">P(X ≤ 7)</span><strong id="cdf">—</strong>
+            <span id="tail-label">P(X &gt; 7)</span><strong id="tail">—</strong>
+          </div>
+          <p class="note">P(X ≤ k) means the probability of getting k or fewer successes.</p>
+        </section>
+      </div>
+      <section class="panel section graph-panel" aria-labelledby="graph-title">
+        <div class="graph-heading"><div><span class="eyebrow">Probability mass function</span><h2 id="graph-title">Binomial PMF graph</h2></div><span class="mean-key"><i></i> Mean</span></div>
+        <div class="chart-wrap">
+          <canvas id="plot" role="img" aria-label="Binomial probability mass function graph"></canvas>
+          <div class="tooltip" id="tooltip" hidden></div>
+        </div>
+        <p class="note" id="graph-note">Hover over a bar to see its probability. The dashed line marks the mean.</p>
+      </section>
+      <section class="panel section idea">
+        <div><span class="eyebrow">The idea</span><h2>When is a binomial model useful?</h2></div>
+        <p>Use it when there is a fixed number of trials, each trial has two outcomes, the chance of success stays the same, and trials are independent.</p>
+      </section>
     </section>
-    <section class="page placeholder" id="poisson" hidden><span class="eyebrow">DISTRIBUTION 02</span><h1>Poisson Distribution</h1><p>This module is coming soon.</p></section>
-    <section class="page placeholder" id="geometric" hidden><span class="eyebrow">DISTRIBUTION 03</span><h1>Geometric Distribution</h1><p>This module is coming soon.</p></section>
+    <section class="page placeholder" id="poisson" hidden><span class="eyebrow">Distribution 02</span><h1>Poisson Distribution</h1><p>This module is coming soon.</p></section>
+    <section class="page placeholder" id="geometric" hidden><span class="eyebrow">Distribution 03</span><h1>Geometric Distribution</h1><p>This module is coming soon.</p></section>
   </main>
   <footer><span>Discrete Probability Distributions</span><span>Undergraduate AIML Laboratory</span></footer>
-  <script>
-    const names=['home','binomial','poisson','geometric'];
-    const n=document.querySelector('#n'),p=document.querySelector('#p'),k=document.querySelector('#k'),canvas=document.querySelector('#plot'),ctx=canvas.getContext('2d');
-    function go(name){names.forEach(x=>document.getElementById(x).hidden=x!==name);document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.page===name);if(b.dataset.page===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});history.replaceState(null,'','#'+name);if(name==='binomial')update()}
-    document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-    function mass(a,q,x){
-      if(q===0)return x===0?1:0;
-      if(q===1)return x===a?1:0;
-      let b=Math.min(x,a-x),logChoose=0;
-      for(let i=1;i<=b;i++)logChoose+=Math.log(a-b+i)-Math.log(i);
-      return Math.exp(logChoose+x*Math.log(q)+(a-x)*Math.log1p(-q));
-    }
-    function update(){
-      const a=n.valueAsNumber,q=p.valueAsNumber;
-      const validN=Number.isSafeInteger(a)&&a>0,validP=Number.isFinite(q)&&q>=0&&q<=1;
-      for(const [field,valid,id] of [[n,validN,'n-error'],[p,validP,'p-error']]){
-        field.setAttribute('aria-invalid',String(!valid));
-        document.getElementById(id).hidden=valid;
-      }
-      document.querySelector('#selected-values').textContent='Selected values: n = '+(validN?a:'—')+', p = '+(validP?q:'—');
-      document.querySelector('.results').hidden=!(validN&&validP);
-      if(!validN||!validP)return;
-      const chartAvailable=a<=1000,x=Math.min(+k.value,a);
-      document.querySelector('#success-control').hidden=!chartAvailable;
-      canvas.hidden=!chartAvailable;
-      document.querySelector('#chart-hint').textContent=chartAvailable?'Select a bar or change k to inspect its probability.':'Chart and point probabilities are available for up to 1,000 trials.';
-      document.querySelector('#mean').textContent=(a*q).toFixed(2);
-      document.querySelector('#var').textContent=(a*q*(1-q)).toFixed(2);
-      if(!chartAvailable){
-        document.querySelector('#pmf').textContent='—';document.querySelector('#cdf').textContent='—';
-        document.querySelector('#pmflabel').textContent='Chart limit';document.querySelector('#cdflabel').textContent='Chart limit';return;
-      }
-      k.max=a;k.value=x;document.querySelector('#kv').value=x;
-      const v=Array.from({length:a+1},(_,j)=>mass(a,q,j));
-      const c=Math.min(1,v.slice(0,x+1).reduce((s,t)=>s+t,0));
-      document.querySelector('#pmf').textContent=v[x].toFixed(4);
-      document.querySelector('#cdf').textContent=c.toFixed(4);
-      document.querySelector('#pmflabel').textContent='P(X = '+x+')';
-      document.querySelector('#cdflabel').textContent='P(X ≤ '+x+')';
-      draw(v,x);
-    }
-    function draw(v,selected){const box=canvas.getBoundingClientRect(),ratio=window.devicePixelRatio||1;canvas.width=box.width*ratio;canvas.height=230*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);let w=box.width,h=230,left=35,right=8,top=15,bottom=25,pw=w-left-right,ph=h-top-bottom,max=Math.max(...v,0.01),step=pw/v.length,bw=Math.max(1,step*.7);ctx.clearRect(0,0,w,h);ctx.font='10px system-ui';ctx.fillStyle='#8490a3';ctx.fillText(max.toFixed(2),3,12);ctx.strokeStyle='#dfe4ec';ctx.beginPath();ctx.moveTo(left,top+ph);ctx.lineTo(w-right,top+ph);ctx.stroke();v.forEach((value,j)=>{let bh=value/max*ph;ctx.fillStyle=j===selected?'#3d5cdb':'#aab8fb';ctx.fillRect(left+j*step+(step-bw)/2,top+ph-bh,bw,bh)});for(let j=0;j<Math.min(v.length,6);j++){let point=Math.round(j*(v.length-1)/Math.max(1,Math.min(v.length,6)-1));ctx.fillStyle='#758197';ctx.textAlign='center';ctx.fillText(point,left+point*step+step/2,h-6)}canvas.dataset.step=step;canvas.dataset.left=left;canvas.dataset.count=v.length}
-    [n,p,k].forEach(el=>el.addEventListener('input',update));canvas.addEventListener('click',event=>{let r=canvas.getBoundingClientRect(),ratio=canvas.width/r.width,px=(event.clientX-r.left)*ratio/(window.devicePixelRatio||1),step=+canvas.dataset.step,left=+canvas.dataset.left,index=Math.round((px-left)/step);if(index>=0&&index<+canvas.dataset.count){k.value=index;update()}});window.addEventListener('resize',()=>{if(!document.getElementById('binomial').hidden)update()});let initial=location.hash.slice(1);go(names.includes(initial)?initial:'home');
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
