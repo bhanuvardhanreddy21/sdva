@@ -3,106 +3,123 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Discrete Probability Distributions | AIML Lab</title>
-  <link rel="stylesheet" href="lab.css">
+  <title>Probability Lab | Discrete Distributions</title>
+  <link rel="stylesheet" href="lab.css?v=2">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#home"><span class="mark" aria-hidden="true">π</span><span>Discrete Probability Distributions<small>AIML Laboratory</small></span></a>
-    <nav aria-label="Main navigation">
-      <button type="button" data-page="home">Home</button>
-      <button type="button" data-page="binomial">Binomial</button>
-      <button type="button" data-page="poisson">Poisson</button>
-      <button type="button" data-page="geometric">Geometric</button>
-    </nav>
+    <div class="header-inner">
+      <a class="brand" href="#home" data-page="home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><rect x="5" y="19" width="5" height="8" rx="1.5" fill="currentColor"/><rect x="13.5" y="11" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="22" y="5" width="5" height="22" rx="1.5" fill="currentColor"/></svg>
+        </span>
+        <span>Probability Lab<small>AIML Laboratory</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <button type="button" data-page="home">Home</button>
+        <button type="button" data-page="binomial">Binomial</button>
+        <button type="button" data-page="poisson">Poisson</button>
+        <button type="button" data-page="geometric">Geometric</button>
+      </nav>
+    </div>
   </header>
   <main>
-    <section class="page home" id="home">
-      <div>
-        <span class="eyebrow">Probability and statistics</span>
-        <h1>Discrete Probability<br>Distributions</h1>
-        <p class="lead">Explore probability distributions through explanations, calculations, and interactive graphs.</p>
-        <button class="primary" type="button" data-page="binomial">Explore Binomial →</button>
+    <section class="page home" id="home" hidden>
+      <div class="home-intro">
+        <span class="eyebrow">AIML Laboratory</span>
+        <h1>Discrete Probability Distributions</h1>
+        <p class="lead">Explore probability models with interactive calculations and graphs.</p>
+        <button class="primary" type="button" data-page="binomial">Open Binomial lab <span aria-hidden="true">→</span></button>
       </div>
       <div class="topic-list">
         <h2>Distributions</h2>
-        <article class="topic"><span class="number">01</span><div><h3>Binomial Distribution</h3><p>Count successes in a fixed number of independent trials.</p></div><button type="button" data-page="binomial">Open →</button></article>
-        <article class="topic"><span class="number">02</span><div><h3>Poisson Distribution</h3><p>Model event counts over a fixed interval.</p></div><span class="badge">Coming soon</span></article>
-        <article class="topic"><span class="number">03</span><div><h3>Geometric Distribution</h3><p>Model trials until the first success.</p></div><span class="badge">Coming soon</span></article>
+        <article class="topic"><span class="topic-icon" aria-hidden="true">B</span><div><h3>Binomial</h3><p>Successes in a fixed number of trials.</p></div><button type="button" data-page="binomial">Open →</button></article>
+        <article class="topic"><span class="topic-icon muted-icon" aria-hidden="true">P</span><div><h3>Poisson</h3><p>Event counts over a fixed interval.</p></div><span class="badge">Coming soon</span></article>
+        <article class="topic"><span class="topic-icon muted-icon" aria-hidden="true">G</span><div><h3>Geometric</h3><p>Trials until the first success.</p></div><span class="badge">Coming soon</span></article>
       </div>
     </section>
-    <section class="page" id="binomial" hidden>
+    <section class="page" id="binomial">
+      <div class="breadcrumb"><button type="button" data-page="home">Distributions</button><span aria-hidden="true">/</span><span>Binomial</span></div>
       <div class="page-heading">
-        <span class="eyebrow">Distribution 01</span>
-        <h1>Binomial Distribution</h1>
-        <p>Explore the probabilities and statistics of successes in independent trials.</p>
+        <div><h1>Binomial Distribution</h1><p>Explore the probability of successes across independent trials.</p></div>
+        <span class="status"><i></i> Interactive lab</span>
       </div>
-      <div class="parameter-panel panel">
-        <div><span class="eyebrow">Model parameters</span><h2>Choose n and p</h2></div>
-        <div class="parameter-fields">
+      <div class="lab-layout">
+        <aside class="panel parameter-panel">
+          <div class="panel-heading"><span class="panel-icon" aria-hidden="true">☷</span><h2>Parameters</h2></div>
+          <p class="panel-description">Set the number of trials and the chance of success.</p>
           <div class="field">
             <label for="n">Number of trials <i>n</i></label>
             <input id="n" type="number" min="1" step="1" value="20" required aria-describedby="n-error">
+            <input id="n-slider" class="slider" type="range" min="1" max="100" step="1" value="20" aria-label="Adjust number of trials">
+            <div class="range-labels" aria-hidden="true"><span>1</span><span>100</span></div>
             <small class="error" id="n-error" hidden>Enter a positive whole number.</small>
           </div>
           <div class="field">
-            <label for="p">Probability of success <i>p</i></label>
+            <label for="p">Success probability <i>p</i></label>
             <input id="p" type="number" min="0" max="1" step="any" value="0.35" required aria-describedby="p-error">
+            <input id="p-slider" class="slider" type="range" min="0" max="1" step="0.01" value="0.35" aria-label="Adjust probability of success">
+            <div class="range-labels" aria-hidden="true"><span>0</span><span>1</span></div>
             <small class="error" id="p-error" hidden>Enter a number between 0 and 1.</small>
           </div>
-        </div>
-        <p class="selected" id="selected-values" aria-live="polite">Selected values  n = 20, p = 0.35</p>
-      </div>
-      <section class="section" aria-labelledby="stats-title">
-        <span class="eyebrow">Summary</span><h2 id="stats-title">Binomial statistics</h2>
-        <div class="stats" aria-live="polite">
-          <article class="stat"><span>Mean</span><strong id="mean">7</strong><small>μ = np</small></article>
-          <article class="stat"><span>Variance</span><strong id="variance">4.55</strong><small>σ² = np(1 − p)</small></article>
-          <article class="stat"><span>Standard deviation</span><strong id="sd">—</strong><small>σ = √variance</small></article>
-          <article class="stat"><span>Second moment</span><strong id="moment">—</strong><small>E[X²] = σ² + μ²</small></article>
-          <article class="stat"><span>Skewness</span><strong id="skew">—</strong><small>(1 − 2p) / σ</small></article>
-        </div>
-        <p class="note" id="skew-note" hidden>Skewness is undefined when the variance is zero.</p>
-      </section>
-      <div class="calculators section">
-        <section class="panel calculator" aria-labelledby="pmf-title">
-          <span class="eyebrow">Probability mass function</span><h2 id="pmf-title">PMF calculator</h2>
-          <label for="pmf-k">Number of successes <i>k</i></label>
-          <input id="pmf-k" type="number" min="0" step="1" value="7" aria-describedby="pmf-error">
-          <small class="error" id="pmf-error" hidden></small>
-          <p class="formula">P(X = k) = C(n, k) p<sup>k</sup> (1 − p)<sup>n−k</sup></p>
-          <div class="answer" aria-live="polite"><span id="pmf-label">P(X = 7)</span><strong id="pmf">—</strong></div>
-          <p class="note" id="pmf-explain">This is the probability of getting exactly 7 successes.</p>
-        </section>
-        <section class="panel calculator" aria-labelledby="cdf-title">
-          <span class="eyebrow">Cumulative distribution</span><h2 id="cdf-title">CDF calculator</h2>
-          <label for="cdf-k">Number of successes <i>k</i></label>
-          <input id="cdf-k" type="number" min="0" step="1" value="7" aria-describedby="cdf-error">
-          <small class="error" id="cdf-error" hidden></small>
-          <div class="answer" aria-live="polite">
-            <span id="cdf-label">P(X ≤ 7)</span><strong id="cdf">—</strong>
-            <span id="tail-label">P(X &gt; 7)</span><strong id="tail">—</strong>
+          <div class="model-summary"><span>Current model</span><p class="selected" id="selected-values" aria-live="polite">Selected values n = 20, p = 0.35</p></div>
+          <button class="reset-button" type="button" id="reset">Reset values</button>
+          <div class="parameter-help"><h3>About this model</h3><p>Each trial has two outcomes. The probability of success stays the same across independent trials.</p></div>
+        </aside>
+        <div class="lab-results">
+          <section class="section statistics" aria-labelledby="stats-title">
+            <div class="section-title"><h2 id="stats-title">Distribution statistics</h2><span>Calculated from n and p</span></div>
+            <div class="stats" aria-live="polite">
+              <article class="stat"><span>Mean</span><strong id="mean">7</strong><small>μ = np</small></article>
+              <article class="stat"><span>Variance</span><strong id="variance">4.55</strong><small>σ² = np(1 − p)</small></article>
+              <article class="stat"><span>Standard deviation</span><strong id="sd">—</strong><small>σ = √variance</small></article>
+              <article class="stat"><span>Second moment</span><strong id="moment">—</strong><small>E[X²] = σ² + μ²</small></article>
+              <article class="stat"><span>Skewness</span><strong id="skew">—</strong><small>(1 − 2p) / σ</small></article>
+            </div>
+            <p class="note" id="skew-note" hidden>Skewness is undefined when the variance is zero.</p>
+          </section>
+          <section class="panel section graph-panel" aria-labelledby="graph-title">
+            <div class="graph-heading">
+              <div><h2 id="graph-title">Probability mass function</h2><p class="panel-description">Probability of each possible number of successes</p></div>
+              <span class="mean-key"><i></i> Mean</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="plot" role="img" aria-label="Binomial probability mass function graph"></canvas>
+              <div class="tooltip" id="tooltip" hidden></div>
+            </div>
+            <p class="note graph-note" id="graph-note">Hover over a bar to see its probability. The dashed line marks the mean.</p>
+          </section>
+          <div class="calculators section">
+            <section class="panel calculator" aria-labelledby="pmf-title">
+              <h2 id="pmf-title">PMF calculator</h2>
+              <p class="panel-description">Probability of exactly k successes</p>
+              <label for="pmf-k">Number of successes <i>k</i></label>
+              <input id="pmf-k" type="number" min="0" step="1" value="7" aria-describedby="pmf-error">
+              <small class="error" id="pmf-error" hidden></small>
+              <p class="formula">P(X = k) = C(n, k) p<sup>k</sup> (1 − p)<sup>n−k</sup></p>
+              <div class="answer" aria-live="polite"><span id="pmf-label">P(X = 7)</span><strong id="pmf">—</strong></div>
+              <p class="note" id="pmf-explain">This is the probability of getting exactly 7 successes.</p>
+            </section>
+            <section class="panel calculator" aria-labelledby="cdf-title">
+              <h2 id="cdf-title">CDF calculator</h2>
+              <p class="panel-description">Cumulative and upper tail probabilities</p>
+              <label for="cdf-k">Number of successes <i>k</i></label>
+              <input id="cdf-k" type="number" min="0" step="1" value="7" aria-describedby="cdf-error">
+              <small class="error" id="cdf-error" hidden></small>
+              <div class="answer" aria-live="polite">
+                <span id="cdf-label">P(X ≤ 7)</span><strong id="cdf">—</strong>
+                <span id="tail-label">P(X &gt; 7)</span><strong id="tail">—</strong>
+              </div>
+              <p class="note">P(X ≤ k) means the probability of getting k or fewer successes.</p>
+            </section>
           </div>
-          <p class="note">P(X ≤ k) means the probability of getting k or fewer successes.</p>
-        </section>
-      </div>
-      <section class="panel section graph-panel" aria-labelledby="graph-title">
-        <div class="graph-heading"><div><span class="eyebrow">Probability mass function</span><h2 id="graph-title">Binomial PMF graph</h2></div><span class="mean-key"><i></i> Mean</span></div>
-        <div class="chart-wrap">
-          <canvas id="plot" role="img" aria-label="Binomial probability mass function graph"></canvas>
-          <div class="tooltip" id="tooltip" hidden></div>
         </div>
-        <p class="note" id="graph-note">Hover over a bar to see its probability. The dashed line marks the mean.</p>
-      </section>
-      <section class="panel section idea">
-        <div><span class="eyebrow">The idea</span><h2>When is a binomial model useful?</h2></div>
-        <p>Use it when there is a fixed number of trials, each trial has two outcomes, the chance of success stays the same, and trials are independent.</p>
-      </section>
+      </div>
     </section>
-    <section class="page placeholder" id="poisson" hidden><span class="eyebrow">Distribution 02</span><h1>Poisson Distribution</h1><p>This module is coming soon.</p></section>
-    <section class="page placeholder" id="geometric" hidden><span class="eyebrow">Distribution 03</span><h1>Geometric Distribution</h1><p>This module is coming soon.</p></section>
+    <section class="page placeholder" id="poisson" hidden><span class="eyebrow">Discrete distribution</span><h1>Poisson Distribution</h1><p>This module is coming soon.</p><button class="primary" data-page="binomial">Open Binomial lab →</button></section>
+    <section class="page placeholder" id="geometric" hidden><span class="eyebrow">Discrete distribution</span><h1>Geometric Distribution</h1><p>This module is coming soon.</p><button class="primary" data-page="binomial">Open Binomial lab →</button></section>
   </main>
-  <footer><span>Discrete Probability Distributions</span><span>Undergraduate AIML Laboratory</span></footer>
-  <script src="app.js"></script>
+  <footer><span>Probability Lab</span><span>Undergraduate AIML Laboratory</span></footer>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

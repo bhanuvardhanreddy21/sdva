@@ -141,6 +141,8 @@
       tooltip.hidden = true;
       return;
     }
+    byId("n-slider").value = String(Math.min(n, 100));
+    byId("p-slider").value = String(p);
     const mean = n * p;
     const variance = n * p * (1 - p);
     const sd = Math.sqrt(variance);
@@ -246,7 +248,7 @@
 
   function navigate() {
     const requested = location.hash.slice(1);
-    const page = pages.includes(requested) ? requested : "home";
+    const page = pages.includes(requested) ? requested : "binomial";
     pages.forEach(id => byId(id).hidden = id !== page);
     document.querySelectorAll("nav [data-page]").forEach(button => {
       const active = button.dataset.page === page;
@@ -259,16 +261,36 @@
   }
 
   document.querySelectorAll("[data-page]").forEach(button => {
-    button.addEventListener("click", () => {
-      if (location.hash === "#" + button.dataset.page) navigate();
-      else location.hash = button.dataset.page;
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      if (location.hash !== "#" + button.dataset.page) {
+        history.pushState(null, "", "#" + button.dataset.page);
+      }
+      navigate();
+      window.scrollTo(0, 0);
     });
   });
   [nInput, pInput, pmfInput, cdfInput].forEach(input => input.addEventListener("input", update));
+  byId("n-slider").addEventListener("input", event => {
+    nInput.value = event.target.value;
+    update();
+  });
+  byId("p-slider").addEventListener("input", event => {
+    pInput.value = event.target.value;
+    update();
+  });
+  byId("reset").addEventListener("click", () => {
+    nInput.value = "20";
+    pInput.value = "0.35";
+    pmfInput.value = cdfInput.value = "7";
+    update();
+  });
   canvas.addEventListener("pointermove", showTooltip);
   canvas.addEventListener("pointerdown", showTooltip);
   canvas.addEventListener("pointerleave", () => tooltip.hidden = true);
   window.addEventListener("hashchange", navigate);
+  window.addEventListener("popstate", navigate);
+  window.addEventListener("load", () => window.scrollTo(0, 0));
   window.addEventListener("resize", draw);
   navigate();
 })();
